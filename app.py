@@ -17,13 +17,23 @@ app.config["UPLOAD_FOLDER"] = os.path.join(
 )
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-import os
 
-app.config['SQLALCHEMY_DATABASE_URI'] = (
-    f"mysql+pymysql://{os.getenv('47ryaWGmUAucx9X.root')}:{os.getenv('oJnXnMswY2axqY5t')}"
-    f"@{os.getenv('TIDB_HOST')}:4000/traval_on"
-    "?ssl_verify_cert=true&ssl_verify_identity=true"
-)"
+
+app.config["SQLALCHEMY_DATABASE_URI"] = URL.create(
+    drivername="mysql+pymysql",
+    username=os.getenv("47ryaWGmUAucx9X.root"),
+    password=os.getenv("oJnXnMswY2axqY5t"),
+    host=os.getenv("gateway01.ap-southeast-1.prod.aws.tidbcloud.com"),
+    port=4000,
+    database="traval_on",
+    query={
+        "ssl_verify_cert": "true",
+        "ssl_verify_identity": "true"
+    }
+)
+
+
+
 
 
 db = SQLAlchemy(app)
