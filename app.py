@@ -3,12 +3,13 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from werkzeug.utils import secure_filename
+from sqlalchemy.engine import URL
 app = Flask(__name__)
 
+# Secret key from Render environment variables
+app.secret_key = os.environ.get("SECRET_KEY")
 
-app.secret_key = "travel_on_secret_key"
-
-
+# Upload folder
 app.config["UPLOAD_FOLDER"] = os.path.join(
     app.root_path,
     "static",
@@ -16,13 +17,14 @@ app.config["UPLOAD_FOLDER"] = os.path.join(
 )
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+import os
 
-# CHANGE YOUR MYSQL PASSWORD HERE
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "mysql+pymysql://root:Jana_05@localhost/traval_on"
-)
+app.config['SQLALCHEMY_DATABASE_URI'] = (
+    f"mysql+pymysql://{os.getenv('47ryaWGmUAucx9X.root')}:{os.getenv('oJnXnMswY2axqY5t')}"
+    f"@{os.getenv('TIDB_HOST')}:4000/traval_on"
+    "?ssl_verify_cert=true&ssl_verify_identity=true"
+)"
 
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
 class User(db.Model):
@@ -381,4 +383,5 @@ if __name__ == "__main__":
     with app.app_context():
         db.create_all()
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=False)
