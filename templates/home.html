@@ -1,0 +1,187 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On | Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="travel-home">
+
+    <!-- HEADER -->
+    <header class="home-header">
+
+        <a href="{{ url_for('home') }}" class="brand">
+            Traval <span>On</span>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="profile-icon">
+
+            {% if user is defined and user and user.photo %}
+                <img src="{{ url_for('static', filename='uploads/' + user.photo) }}"
+                     alt="Profile"
+                     style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+            {% else %}
+                <span>👤</span>
+            {% endif %}
+
+        </a>
+
+    </header>
+
+
+    <main class="home-content">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+            <h1>
+                Hello, {{ name }}!
+            </h1>
+
+            <p class="welcome-text">
+                Welcome to Travel On. Discover new places,
+                plan your journeys and create beautiful
+                memories along the way.
+            </p>
+
+        </section>
+
+
+        <!-- HERO SECTION -->
+        <section class="travel-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-small">
+                    EXPLORE • DISCOVER • EXPERIENCE
+                </span>
+
+                <h2>
+                    Make Every Journey Special
+                </h2>
+
+                <p>
+                    Your travel companion for planning
+                    memorable adventures.
+                </p>
+
+                <a href="{{ url_for('trips') }}" class="hero-button">
+                    Plan Your Trip
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK FEATURES -->
+        <section class="home-section">
+
+            <div class="section-heading">
+                <h2>Explore Features</h2>
+                <span>Your travel tools</span>
+            </div>
+
+
+            <div class="quick-grid">
+
+                <!-- TRIPS -->
+                <a href="{{ url_for('trips') }}" class="quick-card">
+
+                    <span class="quick-icon">✈️</span>
+
+                    <strong>Trip Planning</strong>
+
+                    <small>Plan your journeys</small>
+
+                </a>
+
+
+                <!-- BOOKINGS -->
+                <a href="{{ url_for('bookings') }}" class="quick-card">
+
+                    <span class="quick-icon">🏨</span>
+
+                    <strong>Booking</strong>
+
+                    <small>Manage your bookings</small>
+
+                </a>
+
+
+                <!-- NAVIGATION -->
+                <a href="{{ url_for('navigation') }}" class="quick-card">
+
+                    <span class="quick-icon">🧭</span>
+
+                    <strong>Navigation</strong>
+
+                    <small>Find your destination</small>
+
+                </a>
+
+
+                <!-- JOURNAL -->
+                <a href="{{ url_for('journal') }}" class="quick-card">
+
+                    <span class="quick-icon">📖</span>
+
+                    <strong>Travel Journal</strong>
+
+                    <small>Save your memories</small>
+
+                </a>
+
+
+                <!-- EXPENSES -->
+                <a href="{{ url_for('expenses') }}" class="quick-card">
+
+                    <span class="quick-icon">💰</span>
+
+                    <strong>Expense Tracker</strong>
+
+                    <small>Track your spending</small>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVEL QUOTE -->
+        <section class="quote-section">
+
+            <span>TRAVEL INSPIRATION</span>
+
+            <p>
+                "Travel is the only thing you buy that
+                makes you richer."
+            </p>
+
+        </section>
+
+        <div class="home-bottom-space"></div>
+
+    </main>
+
+
+    <!-- COMMON BOTTOM NAVIGATION -->
+    {% include 'bottom_nav.html' %}
+
+
+</body>
+</html>
+

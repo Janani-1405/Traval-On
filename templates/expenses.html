@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On - Expense Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="page-header">
+
+        <div>
+            <p class="welcome-text">Traval On</p>
+            <h1>Expense Tracker 💰</h1>
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOTAL EXPENSE ================= -->
+
+    <div class="expense-total-card">
+
+        <div class="expense-icon">
+            💰
+        </div>
+
+        <div>
+
+            <p>Total Trip Expense</p>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_expense|default(0, true)|float) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ADD EXPENSE ================= -->
+
+    <div class="section-title">
+
+        <h2>Add Expense</h2>
+
+    </div>
+
+
+    <div class="expense-form">
+
+        <form method="POST"
+              action="{{ url_for('add_expense') }}">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Expense name"
+                maxlength="100"
+                required
+            >
+
+            <input
+                type="number"
+                name="amount"
+                placeholder="Amount (₹)"
+                step="0.01"
+                min="0.01"
+                required
+            >
+
+            <button type="submit">
+                + Add Expense
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= EXPENSE HISTORY ================= -->
+
+    <div class="section-title">
+
+        <h2>Expense History</h2>
+
+        <span>
+            {{ expenses|length }} items
+        </span>
+
+    </div>
+
+
+    {% if expenses %}
+
+        {% for expense in expenses %}
+
+        <div class="expense-card">
+
+            <div class="expense-card-icon">
+                💳
+            </div>
+
+            <div class="expense-info">
+
+                <h3>
+                    {{ expense.name }}
+                </h3>
+
+                <p>
+                    Travel Expense
+                </p>
+
+            </div>
+
+            <div class="expense-amount">
+
+                ₹{{ "%.2f"|format(expense.amount|float) }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                💰
+            </div>
+
+            <h3>No expenses yet</h3>
+
+            <p>
+                Start adding your travel expenses
+                to track your spending.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+{% include 'bottom_nav.html' %}
+
+
+
+</body>
+</html>

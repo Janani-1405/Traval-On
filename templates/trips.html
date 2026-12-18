@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On - My Trips</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="travel-app">
+
+    <!-- HEADER -->
+
+    <header class="trips-header">
+
+        <div>
+            <p class="small-text">Your Adventures</p>
+            <h1>My Trips 🧳</h1>
+        </div>
+
+        <div class="trip-header-icon">✈️</div>
+
+    </header>
+
+
+    <!-- TRIP SUMMARY -->
+
+    <section class="trip-summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">🧳</div>
+
+            <div>
+                <h2>{{ trips|length }}</h2>
+                <p>Total Trips</p>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon">🌎</div>
+
+            <div>
+                <h2>{{ destinations_count|default(trips|length) }}</h2>
+                <p>Destinations</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD TRIP FORM -->
+
+    <section class="add-trip-section" id="addTripSection">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="small-text">Plan something new</p>
+                <h2>Create a Trip</h2>
+            </div>
+
+            <span class="add-icon">＋</span>
+
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('add_trip') }}"
+              class="trip-form">
+
+            <div class="input-group">
+
+                <label for="destination">Destination</label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Where are you going?"
+                    required
+                >
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="input-group">
+
+                    <label for="travel_date">Travel Date</label>
+
+                    <input
+                        type="date"
+                        id="travel_date"
+                        name="travel_date"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="travelers">Travelers</label>
+
+                    <input
+                        type="number"
+                        id="travelers"
+                        name="travelers"
+                        placeholder="2"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="create-trip-btn">
+                ✈️ Create Trip
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- MY TRIPS -->
+
+    <section class="my-trips-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="small-text">Your travel plans</p>
+                <h2>Upcoming Trips</h2>
+            </div>
+
+        </div>
+
+        {% if trips %}
+
+            <div class="trips-list">
+
+                {% for trip in trips %}
+
+                    <div class="trip-card">
+
+                        <!-- TRIP ICON -->
+
+                        <div class="trip-image">
+
+                            {% if loop.index % 4 == 1 %}
+                                🏝️
+                            {% elif loop.index % 4 == 2 %}
+                                🏔️
+                            {% elif loop.index % 4 == 3 %}
+                                🏙️
+                            {% else %}
+                                🌴
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- TRIP DETAILS -->
+
+                        <div class="trip-details">
+
+                            <div class="trip-title-row">
+
+                                <h3>{{ trip.destination }}</h3>
+
+                                <span class="trip-status">
+                                    Planned
+                                </span>
+
+                            </div>
+
+                            <div class="trip-info">
+
+                                <span>
+                                    📅 {{ trip.travel_date }}
+                                </span>
+
+                                <span>
+                                    👥 {{ trip.travelers }}
+
+                                    {% if trip.travelers == 1 %}
+                                        Traveler
+                                    {% else %}
+                                        Travelers
+                                    {% endif %}
+                                </span>
+
+                            </div>
+
+                            <div class="trip-actions">
+
+                                <button
+                                    type="button"
+                                    class="view-trip-btn"
+                                    onclick="viewTrip(this)"
+                                    data-destination="{{ trip.destination }}">
+
+                                    View Trip
+
+                                </button>
+
+                                <a href="#"
+                                   class="more-btn"
+                                   title="More options"
+                                   onclick="return false;">
+
+                                    ⋮
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-trips">
+
+                <div class="empty-icon">🧳</div>
+
+                <h3>No trips yet</h3>
+
+                <p>
+                    Start planning your next adventure
+                    and create your first trip.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="scrollToAddTrip()"
+                    class="create-first-btn">
+
+                    + Create Your First Trip
+
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    {% include 'bottom_nav.html' %}
+
+
+    <!-- ADD MENU -->
+
+    <div id="addMenu"
+         class="add-menu-overlay"
+         onclick="closeAddMenu(event)">
+
+        <div class="add-menu"
+             onclick="event.stopPropagation()">
+
+            <div class="add-menu-header">
+
+                <h3>What do you want to add?</h3>
+
+                <button type="button"
+                        onclick="closeAddMenu()">
+                    ✕
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                class="add-menu-item"
+                onclick="scrollToAddTrip(); closeAddMenu();">
+
+                🧳
+
+                <span>
+                    <strong>Add Trip</strong>
+                    <small>Plan a new journey</small>
+                </span>
+
+            </button>
+
+            <button
+                type="button"
+                class="add-menu-item"
+                onclick="window.location.href='{{ url_for('bookings') }}'">
+
+                🏨
+
+                <span>
+                    <strong>Add Booking</strong>
+                    <small>Hotel or flight booking</small>
+                </span>
+
+            </button>
+
+            <button
+                type="button"
+                class="add-menu-item"
+                onclick="window.location.href='{{ url_for('expenses') }}'">
+
+                💰
+
+                <span>
+                    <strong>Add Expense</strong>
+                    <small>Track your spending</small>
+                </span>
+
+            </button>
+
+            <button
+                type="button"
+                class="add-menu-item"
+                onclick="window.location.href='{{ url_for('journal') }}'">
+
+                📷
+
+                <span>
+                    <strong>Add Journal</strong>
+                    <small>Save your travel memory</small>
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function scrollToAddTrip() {
+
+    const section = document.getElementById("addTripSection");
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+}
+
+
+function openAddMenu() {
+
+    const menu = document.getElementById("addMenu");
+
+    if (menu) {
+        menu.classList.add("show");
+    }
+
+}
+
+
+function closeAddMenu(event) {
+
+    const menu = document.getElementById("addMenu");
+
+    if (!menu) {
+        return;
+    }
+
+    if (!event || event.target.id === "addMenu") {
+        menu.classList.remove("show");
+    }
+
+}
+
+
+function viewTrip(button) {
+
+    const destination = button.dataset.destination;
+
+    alert(
+        "Trip Details\n\nDestination: " + destination
+    );
+
+}
+
+</script>
+
+</body>
+</html>
+```

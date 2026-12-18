@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On - Journal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="journal-page">
+
+    <!-- Header -->
+    <div class="journal-header">
+        <div>
+            <p class="small-title">Traval On</p>
+            <h1>Travel Journal 📖</h1>
+            <p class="subtitle">Save your favorite travel memories</p>
+        </div>
+
+        <div class="journal-icon">
+            📸
+        </div>
+    </div>
+
+
+    <!-- Add Journal Card -->
+    <div class="journal-form-card">
+
+        <h2>✍️ Add New Memory</h2>
+
+        <form method="POST"
+              action="{{ url_for('add_journal') }}"
+              enctype="multipart/form-data">
+
+            <!-- Title -->
+            <label>Memory Title</label>
+
+            <input type="text"
+                   name="title"
+                   placeholder="Example: My trip to Paris"
+                   required>
+
+
+            <!-- Content -->
+            <label>Write About Your Trip</label>
+
+            <textarea name="content"
+                      placeholder="Write about your travel experience..."
+                      rows="5"
+                      required></textarea>
+
+
+            <!-- Photo -->
+            <label>📷 Travel Photo</label>
+
+            <div class="photo-upload-box">
+
+                <input type="file"
+                       name="photo"
+                       accept="image/*"
+                       required>
+
+                <p>Choose a photo from your device</p>
+
+            </div>
+
+
+            <!-- Submit -->
+            <button type="submit" class="journal-btn">
+                💾 Save Memory
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Saved Memories -->
+    <div class="memories-section">
+
+        <div class="section-title">
+            <h2>📚 My Memories</h2>
+
+            <span>
+                {{ journals|length }} Memories
+            </span>
+        </div>
+
+
+        {% if journals %}
+
+            {% for journal in journals %}
+
+            <div class="journal-card">
+
+                <!-- Photo -->
+                {% if journal.photo %}
+
+                <img src="{{ url_for('static',
+                          filename='uploads/' + journal.photo) }}"
+                     class="journal-photo"
+                     alt="Travel Memory">
+
+                {% else %}
+
+                <div class="no-photo">
+                    📷
+                </div>
+
+                {% endif %}
+
+
+                <!-- Content -->
+                <div class="journal-content">
+
+                    <h3>{{ journal.title }}</h3>
+
+                    <p>
+                        {{ journal.content }}
+                    </p>
+
+                    <div class="journal-date">
+                        ✈️ Travel Memory
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- Empty State -->
+
+            <div class="empty-journal">
+
+                <div class="empty-icon">
+                    📖
+                </div>
+
+                <h3>No Memories Yet</h3>
+
+                <p>
+                    Start creating your travel memories
+                    by adding your first journal entry.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- Bottom Navigation -->
+
+{% include 'bottom_nav.html' %}
+
+</body>
+</html>

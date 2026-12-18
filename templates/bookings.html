@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On - Bookings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="travel-app">
+
+    <!-- HEADER -->
+
+    <header class="trips-header">
+
+        <div>
+            <p class="small-text">
+                Manage your travel reservations
+            </p>
+
+            <h1>My Bookings 🏨</h1>
+        </div>
+
+        <div class="trip-header-icon">
+            🎫
+        </div>
+
+    </header>
+
+
+    <!-- BOOKING SUMMARY -->
+
+    <section class="booking-summary">
+
+        <div class="booking-summary-card">
+
+            <div class="booking-summary-icon">🎫</div>
+
+            <div>
+                <h2>{{ bookings|length }}</h2>
+                <p>Total Bookings</p>
+            </div>
+
+        </div>
+
+        <div class="booking-summary-card">
+
+            <div class="booking-summary-icon">✈️</div>
+
+            <div>
+                <h2>Travel</h2>
+                <p>Reservations</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING CATEGORIES -->
+
+    <section class="booking-types-section">
+
+        <p class="small-text">
+            What do you want to book?
+        </p>
+
+        <h2>Booking Categories</h2>
+
+        <div class="booking-types">
+
+            <button type="button"
+                    class="booking-type-card"
+                    onclick="selectBookingType('Flight')">
+
+                <div class="booking-type-icon">✈️</div>
+                <strong>Flight</strong>
+                <small>Air travel</small>
+
+            </button>
+
+            <button type="button"
+                    class="booking-type-card"
+                    onclick="selectBookingType('Hotel')">
+
+                <div class="booking-type-icon">🏨</div>
+                <strong>Hotel</strong>
+                <small>Stay & rooms</small>
+
+            </button>
+
+            <button type="button"
+                    class="booking-type-card"
+                    onclick="selectBookingType('Train')">
+
+                <div class="booking-type-icon">🚆</div>
+                <strong>Train</strong>
+                <small>Rail travel</small>
+
+            </button>
+
+            <button type="button"
+                    class="booking-type-card"
+                    onclick="selectBookingType('Car Rental')">
+
+                <div class="booking-type-icon">🚗</div>
+                <strong>Car</strong>
+                <small>Rental</small>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD BOOKING -->
+
+    <section class="add-booking-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="small-text">
+                    Save your reservation
+                </p>
+
+                <h2>Add Booking</h2>
+            </div>
+
+            <span class="add-icon">＋</span>
+
+        </div>
+
+
+        <form method="POST"
+              action="{{ url_for('add_booking') }}"
+              class="booking-form">
+
+            <div class="input-group">
+
+                <label for="bookingType">
+                    Booking Type
+                </label>
+
+                <select id="bookingType"
+                        name="title"
+                        required>
+
+                    <option value="">
+                        Select booking type
+                    </option>
+
+                    <option value="Flight">✈️ Flight</option>
+                    <option value="Hotel">🏨 Hotel</option>
+                    <option value="Train">🚆 Train</option>
+                    <option value="Bus">🚌 Bus</option>
+                    <option value="Car Rental">🚗 Car Rental</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="bookingDetails">
+                    Booking Details
+                </label>
+
+                <textarea
+                    id="bookingDetails"
+                    name="details"
+                    rows="4"
+                    placeholder="Example:
+Hotel: Taj Chennai
+Check-in: 15 Dec
+Booking ID: TC12345"
+                    required></textarea>
+
+            </div>
+
+
+            <button type="submit"
+                    class="save-booking-btn">
+
+                🎫 Save Booking
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SAVED BOOKINGS -->
+
+    <section class="saved-bookings-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="small-text">
+                    Your reservations
+                </p>
+
+                <h2>Saved Bookings</h2>
+            </div>
+
+        </div>
+
+
+        {% if bookings %}
+
+            <div class="booking-list">
+
+                {% for booking in bookings %}
+
+                    <div class="booking-card">
+
+                        <!-- BOOKING ICON -->
+
+                        <div class="booking-card-icon">
+
+                            {% if booking.title == "Flight" %}
+                                ✈️
+                            {% elif booking.title == "Hotel" %}
+                                🏨
+                            {% elif booking.title == "Train" %}
+                                🚆
+                            {% elif booking.title == "Bus" %}
+                                🚌
+                            {% else %}
+                                🚗
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- BOOKING DETAILS -->
+
+                        <div class="booking-card-content">
+
+                            <div class="booking-title-row">
+
+                                <h3>
+                                    {{ booking.title }}
+                                </h3>
+
+                                <span class="booking-status">
+                                    Saved
+                                </span>
+
+                            </div>
+
+
+                            <p class="booking-details">
+                                {{ booking.details }}
+                            </p>
+
+
+                            <div class="booking-card-footer">
+
+                                <button
+                                    type="button"
+                                    class="view-booking-btn"
+                                    onclick="viewBooking(this)"
+                                    data-title="{{ booking.title }}"
+                                    data-details="{{ booking.details }}">
+
+                                    View Details
+
+                                </button>
+
+                                <span class="booking-number">
+                                    #{{ booking.id }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-bookings">
+
+                <div class="empty-booking-icon">
+                    🎫
+                </div>
+
+                <h3>No bookings yet</h3>
+
+                <p>
+                    Your hotel, flight and other
+                    reservations will appear here.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="scrollToBooking()"
+                    class="create-booking-btn">
+
+                    + Add Your First Booking
+
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    {% include 'bottom_nav.html' %}
+
+
+    <!-- ADD MENU -->
+
+    <div id="addMenu"
+         class="add-menu-overlay"
+         onclick="closeAddMenu(event)">
+
+        <div class="add-menu"
+             onclick="event.stopPropagation()">
+
+            <div class="add-menu-header">
+
+                <h3>What do you want to add?</h3>
+
+                <button type="button"
+                        onclick="closeAddMenu()">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <button type="button"
+                    class="add-menu-item"
+                    onclick="goToTrips()">
+
+                🧳
+
+                <span>
+                    <strong>Add Trip</strong>
+                    <small>Plan a new journey</small>
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="add-menu-item"
+                    onclick="closeAddMenu(); scrollToBooking();">
+
+                🏨
+
+                <span>
+                    <strong>Add Booking</strong>
+                    <small>Save hotel or transport</small>
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="add-menu-item"
+                    onclick="window.location.href='{{ url_for('expenses') }}'">
+
+                💰
+
+                <span>
+                    <strong>Add Expense</strong>
+                    <small>Track your spending</small>
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="add-menu-item"
+                    onclick="window.location.href='{{ url_for('journal') }}'">
+
+                📷
+
+                <span>
+                    <strong>Add Journal</strong>
+                    <small>Save your memories</small>
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function selectBookingType(type) {
+
+    const select = document.getElementById("bookingType");
+
+    if (select) {
+
+        select.value = type;
+
+        scrollToBooking();
+
+    }
+
+}
+
+
+function scrollToBooking() {
+
+    const section = document.querySelector(".add-booking-section");
+
+    if (section) {
+
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+}
+
+
+function viewBooking(button) {
+
+    const title = button.dataset.title;
+    const details = button.dataset.details;
+
+    alert(
+        "Booking Details\n\n" +
+        "Type: " + title +
+        "\n\n" +
+        details
+    );
+
+}
+
+
+function openAddMenu() {
+
+    const menu = document.getElementById("addMenu");
+
+    if (menu) {
+        menu.classList.add("show");
+    }
+
+}
+
+
+function closeAddMenu(event) {
+
+    const menu = document.getElementById("addMenu");
+
+    if (!menu) {
+        return;
+    }
+
+    if (!event || event.target.id === "addMenu") {
+        menu.classList.remove("show");
+    }
+
+}
+
+
+function goToTrips() {
+
+    window.location.href = "{{ url_for('trips') }}";
+
+}
+
+</script>
+
+</body>
+</html>

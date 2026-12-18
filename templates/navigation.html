@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Traval On - Navigation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navigation-page">
+
+    <!-- Header -->
+
+    <div class="navigation-header">
+
+        <div>
+            <p class="small-title">Traval On</p>
+
+            <h1>Navigation 🗺️</h1>
+
+            <p class="subtitle">
+                Find your way to your destination
+            </p>
+        </div>
+
+        <div class="navigation-icon">
+            🧭
+        </div>
+
+    </div>
+
+
+    <!-- Navigation Card -->
+
+    <div class="navigation-card">
+
+        <div class="map-icon">
+            📍
+        </div>
+
+        <h2>Where do you want to go?</h2>
+
+        <p>
+            Enter your destination and get directions
+            using Google Maps.
+        </p>
+
+
+        <label>Destination</label>
+
+        <input type="text"
+               id="destination"
+               placeholder="Example: Chennai, Tamil Nadu">
+
+
+        <button onclick="startNavigation()"
+                class="navigation-btn">
+
+            🧭 Start Navigation
+
+        </button>
+
+    </div>
+
+
+    <!-- Popular Places -->
+
+    <div class="places-section">
+
+        <h2>Popular Destinations</h2>
+
+
+        <div class="place-card"
+             onclick="navigateTo('Paris, France')">
+
+            <div class="place-icon">
+                🇫🇷
+            </div>
+
+            <div>
+                <h3>Paris</h3>
+                <p>France</p>
+            </div>
+
+            <span>›</span>
+
+        </div>
+
+
+        <div class="place-card"
+             onclick="navigateTo('Maldives')">
+
+            <div class="place-icon">
+                🏝️
+            </div>
+
+            <div>
+                <h3>Maldives</h3>
+                <p>Indian Ocean</p>
+            </div>
+
+            <span>›</span>
+
+        </div>
+
+
+        <div class="place-card"
+             onclick="navigateTo('Dubai, UAE')">
+
+            <div class="place-icon">
+                🌆
+            </div>
+
+            <div>
+                <h3>Dubai</h3>
+                <p>United Arab Emirates</p>
+            </div>
+
+            <span>›</span>
+
+        </div>
+
+
+        <div class="place-card"
+             onclick="navigateTo('Tokyo, Japan')">
+
+            <div class="place-icon">
+                🇯🇵
+            </div>
+
+            <div>
+                <h3>Tokyo</h3>
+                <p>Japan</p>
+            </div>
+
+            <span>›</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bottom Navigation -->
+
+{% include 'bottom_nav.html' %}
+
+<script>
+
+function startNavigation() {
+
+    let destination =
+        document.getElementById("destination").value.trim();
+
+    if (destination === "") {
+
+        alert("Please enter a destination.");
+
+        return;
+    }
+
+    navigateTo(destination);
+}
+
+
+function navigateTo(destination) {
+
+    let url =
+        "https://www.google.com/maps/dir/?api=1&destination="
+        + encodeURIComponent(destination);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+
+</html>

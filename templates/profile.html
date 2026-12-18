@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - Traval On</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <!-- HEADER -->
+    <header class="profile-header">
+
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your Traval On account</p>
+        </div>
+
+        
+    </header>
+
+
+    <!-- PROFILE CARD -->
+    <section class="profile-card">
+
+        <!-- PROFILE PHOTO -->
+        <div class="profile-image-container">
+
+            {% if user.photo %}
+
+                <img src="{{ url_for('static',
+                         filename='uploads/' + user.photo) }}"
+                     class="profile-photo"
+                     alt="Profile Photo">
+
+            {% else %}
+
+                <div class="profile-avatar">
+                    {{ user.name[0]|upper }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- USER NAME -->
+        <h2>{{ user.name }}</h2>
+
+        <p class="profile-email">
+            {{ user.email }}
+        </p>
+
+
+        <!-- CHANGE PHOTO -->
+        <form method="POST"
+              action="{{ url_for('upload_profile_photo') }}"
+              enctype="multipart/form-data"
+              class="profile-photo-form">
+
+            <label for="profile-photo"
+                   class="photo-select-btn">
+
+                📷 Change Profile Photo
+
+            </label>
+
+            <input type="file"
+                   id="profile-photo"
+                   name="photo"
+                   accept="image/*"
+                   onchange="this.form.submit()">
+
+        </form>
+
+    </section>
+
+
+    <!-- ACCOUNT INFORMATION -->
+    <section class="profile-section">
+
+        <h3>Account Information</h3>
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                👤
+            </div>
+
+            <div class="profile-item-content">
+
+                <span class="profile-label">
+                    Full Name
+                </span>
+
+                <span class="profile-value">
+                    {{ user.name }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                📧
+            </div>
+
+            <div class="profile-item-content">
+
+                <span class="profile-label">
+                    Email Address
+                </span>
+
+                <span class="profile-value">
+                    {{ user.email }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                🆔
+            </div>
+
+            <div class="profile-item-content">
+
+                <span class="profile-label">
+                    User ID
+                </span>
+
+                <span class="profile-value">
+                    {{ user.id }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACCESS -->
+    <section class="profile-section">
+
+        <h3>Quick Access</h3>
+
+
+        <a href="{{ url_for('trips') }}"
+           class="profile-link">
+
+            <div class="profile-link-icon">
+                ✈️
+            </div>
+
+            <div class="profile-link-text">
+
+                <strong>My Trips</strong>
+
+                <span>
+                    View your travel plans
+                </span>
+
+            </div>
+
+            <div class="profile-arrow">
+                ›
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('bookings') }}"
+           class="profile-link">
+
+            <div class="profile-link-icon">
+                🎫
+            </div>
+
+            <div class="profile-link-text">
+
+                <strong>My Bookings</strong>
+
+                <span>
+                    View your bookings
+                </span>
+
+            </div>
+
+            <div class="profile-arrow">
+                ›
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('journal') }}"
+           class="profile-link">
+
+            <div class="profile-link-icon">
+                📖
+            </div>
+
+            <div class="profile-link-text">
+
+                <strong>Travel Journal</strong>
+
+                <span>
+                    View your travel memories
+                </span>
+
+            </div>
+
+            <div class="profile-arrow">
+                ›
+            </div>
+
+        </a>
+
+    </section>
+
+
+    <!-- LOGOUT -->
+    <a href="{{ url_for('logout') }}"
+       class="logout-btn">
+
+        🚪 Logout
+
+    </a>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+{% include 'bottom_nav.html' %}
+
+</body>
+</html>
