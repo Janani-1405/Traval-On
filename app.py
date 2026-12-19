@@ -19,22 +19,21 @@ app.config["UPLOAD_FOLDER"] = os.path.join(
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 
+
 app.config["SQLALCHEMY_DATABASE_URI"] = URL.create(
     drivername="mysql+pymysql",
-    username=os.getenv("47ryaWGmUAucx9X.root"),
-    password=os.getenv("oJnXnMswY2axqY5t"),
-    host=os.getenv("gateway01.ap-southeast-1.prod.aws.tidbcloud.com"),
-    port=4000,
-    database="traval_on",
+    username=os.getenv("TIDB_USER"),
+    password=os.getenv("TIDB_PASSWORD"),
+    host=os.getenv("TIDB_HOST"),
+    port=int(os.getenv("TIDB_PORT", "4000")),
+    database=os.getenv("TIDB_DATABASE", "traval_on"),
     query={
         "ssl_verify_cert": "true",
         "ssl_verify_identity": "true"
     }
 )
 
-
-
-
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
 class User(db.Model):
